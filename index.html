@@ -255,10 +255,9 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
       <div class="field"><label for="fPeople">عدد الأفراد</label>
         <select id="fPeople" name="people"><option>٢</option><option>٣</option><option selected>٤</option><option>٥</option><option>٦</option><option>٧</option><option>٨</option></select>
       </div>
-      <button class="pill pill--big" type="submit">ابعت الطلب</button>
+      <button class="pill pill--big" type="submit">ابعت الحجز</button>
       <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine">نموذج تجريبي — البيانات مش بتتبعت لأي حد ومفيش حجز حقيقي.</p>
   </div>
 </section>
 
@@ -397,7 +396,8 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
   }
   (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(preloadNext);
 
-  /* نموذج الحجز (تجريبي) */
+  /* الحجز بيتبعت على واتساب */
+  var WA_NUMBER = '201000000000';
   var form = document.getElementById('bookForm');
   var msg = document.getElementById('formMsg');
   if (form && msg) {
@@ -410,7 +410,15 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
       msg.classList.remove('is-bad');
       if (name.length < 2) { msg.textContent = 'اكتب اسمك يا باشا، عشان نعرف نحجز باسم مين.'; msg.classList.add('is-bad'); form.name.focus(); return; }
       if (!/^[0-9+\s()-]{8,}$/.test(phone)) { msg.textContent = 'الرقم ناقص — اكتبه بالأرقام كلها.'; msg.classList.add('is-bad'); form.phone.focus(); return; }
-      msg.textContent = 'وصلنا يا ' + name + '. ده نموذج تجريبي — مفيش حجز حقيقي ومفيش حد هيتصل.';
+      var lines = ['حجز ترابيزة في جمر', 'الاسم: ' + name, 'الموبايل: ' + phone];
+      var dEl = document.getElementById('fDate');
+      if (dEl && dEl.value) lines.push('اليوم: ' + dEl.value);
+      var pEl = document.getElementById('fPeople');
+      if (pEl && pEl.value) lines.push('عدد الأفراد: ' + pEl.value);
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      msg.textContent = 'بنفتح واتساب بتفاصيل الحجز…';
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
       form.reset();
       if (dateEl) { var t1 = new Date(); t1.setDate(t1.getDate() + 1); dateEl.value = t1.toISOString().slice(0, 10); }
     });
