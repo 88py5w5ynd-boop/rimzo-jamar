@@ -1,0 +1,103 @@
+{
+  "site": "jamar",
+  "currency": "ج.م",
+  "items": [
+    {
+      "id": "kabab",
+      "name": "كباب بلدي",
+      "section": "مشاوي",
+      "price": 180
+    },
+    {
+      "id": "kofta",
+      "name": "كفتة مشوية",
+      "section": "مشاوي",
+      "price": 140
+    },
+    {
+      "id": "ribs",
+      "name": "ريش ضاني",
+      "section": "مشاوي",
+      "price": 220
+    },
+    {
+      "id": "shish",
+      "name": "شيش طاووق",
+      "section": "مشاوي",
+      "price": 160
+    },
+    {
+      "id": "hamam",
+      "name": "حمام محشي",
+      "section": "مشاوي",
+      "price": 200
+    },
+    {
+      "id": "kibda",
+      "name": "كبدة إسكندراني",
+      "section": "مشاوي",
+      "price": 120
+    },
+    {
+      "id": "rice",
+      "name": "أرز بالشعرية",
+      "section": "مع المشاوي",
+      "price": 40
+    },
+    {
+      "id": "torshi",
+      "name": "مخلل بيتي",
+      "section": "مع المشاوي",
+      "price": 15
+    },
+    {
+      "id": "tahina",
+      "name": "طحينة",
+      "section": "مع المشاوي",
+      "price": 25
+    },
+    {
+      "id": "bread",
+      "name": "خبز بلدي سخن",
+      "section": "مع المشاوي",
+      "price": 10
+    },
+    {
+      "id": "potato",
+      "name": "بطاطس مشوية",
+      "section": "مع المشاوي",
+      "price": 45
+    },
+    {
+      "id": "salad",
+      "name": "سلطة بلدي",
+      "section": "مع المشاوي",
+      "price": 35
+    },
+    {
+      "id": "tea",
+      "name": "شاي بالنعناع",
+      "section": "مشروبات",
+      "price": 20
+    },
+    {
+      "id": "turkish",
+      "name": "قهوة تركي",
+      "section": "مشروبات",
+      "price": 30
+    },
+    {
+      "id": "tamarind",
+      "name": "تمر هندي",
+      "section": "مشروبات",
+      "price": 30
+    },
+    {
+      "id": "lemonmint",
+      "name": "عصير ليمون بالنعناع",
+      "section": "مشروبات",
+      "price": 35
+    }
+  ],
+  "updated": "2026-12-17"
+}
