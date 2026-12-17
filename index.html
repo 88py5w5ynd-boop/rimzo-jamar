@@ -231,7 +231,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
 
 <section class="sec" id="place">
   <div class="wrap split">
-    <figure class="split__shot"><img src="img/p37080266-keep43-900.webp" srcset="img/p37080266-keep43-400.webp 400w, img/p37080266-keep43-600.webp 600w, img/p37080266-keep43-900.webp 900w" sizes="(min-width:1240px) 546px,calc((100vw - 148px)/2)" width="900" height="601" loading="lazy" decoding="async" alt="الشبكة والترابيزات في حوش جمر"></figure>
+    <figure class="split__shot"><img loading="eager" src="img/p37080266-keep43-900.webp" srcset="img/p37080266-keep43-400.webp 400w, img/p37080266-keep43-600.webp 600w, img/p37080266-keep43-900.webp 900w" sizes="(min-width:1240px) 546px,calc((100vw - 148px)/2)" width="900" height="601" decoding="async" alt="الشبكة والترابيزات في حوش جمر"></figure>
     <div class="split__side">
       <p class="step step--ink">المكان</p>
       <h2 class="display display--sm display--ink">في المعادي.</h2>
@@ -341,6 +341,10 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
   }
 
   var FADE = 0.22;   /* نسبة المشهد اللي فيها الانتقال — نفسها لكل اللقطات */
+  /* تسليم النص: القديم بيخلص خفوت عند ٠٫٨٨ من اللقطة، والجديد بيبدأ عند ٠٫٩٣
+     — بينهم مساحة فاضية (~٤٥px سكرول) فمستحيل يبان بلوكين نص في نفس الفريم */
+  var T_OUT_A = 0.80, T_OUT_B = 0.88;
+  var T_IN_A = -0.07, T_IN_B = -0.01;
 
   function paint() {
     raf = 0;
@@ -370,11 +374,11 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
          فمفيش فريم فيه بلوكين نص فوق بعض ولا لابل واقع على نص مشهد تاني. */
       var textOp = 1;
       if (local < 0) {
-        textOp = Math.max(0, Math.min(1, (local + FADE * 0.5) / (FADE * 0.5)));
+        textOp = Math.max(0, Math.min(1, (local - T_IN_A) / (T_IN_B - T_IN_A)));
       } else if (local >= 1) {
         textOp = (i === N - 1) ? 1 : 0;
-      } else if (local > 1 - FADE) {
-        textOp = Math.max(0, Math.min(1, 1 - (local - (1 - FADE)) / (FADE * 0.5)));
+      } else if (local > T_OUT_A) {
+        textOp = Math.max(0, Math.min(1, 1 - (local - T_OUT_A) / (T_OUT_B - T_OUT_A)));
       }
       if (texts[i]) {
         if (texts[i].box) texts[i].box.style.opacity = textOp.toFixed(3);
