@@ -252,6 +252,9 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
       <div class="field"><label for="fName">الاسم</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="اسمك" required></div>
       <div class="field"><label for="fPhone">التليفون</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></div>
       <div class="field"><label for="fDate">اليوم</label><input id="fDate" name="date" type="date" required></div>
+      <div class="field"><label for="fTime">الوقت</label>
+        <select id="fTime" name="time"><option>١ م</option><option>٢ م</option><option>٣ م</option><option>٤ م</option><option>٥ م</option><option>٧ م</option><option>٨ م</option><option selected>٩ م</option><option>١٠ م</option><option>١١ م</option></select>
+      </div>
       <div class="field"><label for="fPeople">عدد الأفراد</label>
         <select id="fPeople" name="people"><option>٢</option><option>٣</option><option selected>٤</option><option>٥</option><option>٦</option><option>٧</option><option>٨</option></select>
       </div>
@@ -413,6 +416,8 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
       var lines = ['حجز ترابيزة في جمر', 'الاسم: ' + name, 'الموبايل: ' + phone];
       var dEl = document.getElementById('fDate');
       if (dEl && dEl.value) lines.push('اليوم: ' + dEl.value);
+      var tEl = document.getElementById('fTime');
+      if (tEl && tEl.value) lines.push('الوقت: ' + tEl.value);
       var pEl = document.getElementById('fPeople');
       if (pEl && pEl.value) lines.push('عدد الأفراد: ' + pEl.value);
       var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
