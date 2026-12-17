@@ -294,6 +294,9 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
   var NAMES = ['الجمر', 'اللحوم', 'القعدة', 'الشبكة', 'على النار', 'المشوي', 'لقطات'];
   var N = scenes.length;
   var imgs = scenes.map(function (s) { return s.querySelector('.scene__img'); });
+  var texts = scenes.map(function (s) {
+    return { box: s.querySelector('.scene__in'), corner: s.querySelector('.corner') };
+  });
   var cur = -1, raf = 0;
 
   /* صور المشاهد بتتحمّل مع الاسكرول، مش كلها مرة واحدة */
@@ -353,6 +356,22 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
       }
       s.style.opacity = op.toFixed(3);
       s.style.visibility = op > 0.004 ? 'visible' : 'hidden';
+
+      /* النص بيتسلّم من مشهد للتاني في نص مدة الانتقال:
+         اللي خارج بيختفي في النص الأول، واللي داخل بيظهر في النص التاني،
+         فمفيش فريم فيه بلوكين نص فوق بعض ولا لابل واقع على نص مشهد تاني. */
+      var textOp = 1;
+      if (local < 0) {
+        textOp = Math.max(0, Math.min(1, (local + FADE * 0.5) / (FADE * 0.5)));
+      } else if (local >= 1) {
+        textOp = (i === N - 1) ? 1 : 0;
+      } else if (local > 1 - FADE) {
+        textOp = Math.max(0, Math.min(1, 1 - (local - (1 - FADE)) / (FADE * 0.5)));
+      }
+      if (texts[i]) {
+        if (texts[i].box) texts[i].box.style.opacity = textOp.toFixed(3);
+        if (texts[i].corner) texts[i].corner.style.opacity = textOp.toFixed(3);
+      }
       if (op > 0.5 !== s.classList.contains('is-on')) s.classList.toggle('is-on', op > 0.5);
 
       /* حركة الكاميرا: كل مشهد ليه حركة بسيطة على الصورة */
