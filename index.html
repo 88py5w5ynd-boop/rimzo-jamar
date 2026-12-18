@@ -91,6 +91,34 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
 .two figcaption,.three figcaption{font-size:12.5px}
 .fine{font-size:13px}
 }
+
+@media (max-width:699px){
+.hud__brand span{font-size:12px}
+.pill{font-size:16px}
+.micro,.step{font-size:12px;letter-spacing:.1em}
+.corner{font-size:11px;letter-spacing:.1em}
+.lead{font-size:16px}
+.lead--ink{font-size:16px}
+.two figcaption,.three figcaption{font-size:14px;line-height:1.55}
+.fine{font-size:14px}
+.form__msg{font-size:14px}
+.menu__col h3{font-size:12px}
+.menu__col h3 span{font-size:12px}
+.menu__col b{font-size:16px}
+.menu__col em{font-size:16px;line-height:1.7}
+.menu__col li>span{font-size:16px}
+.hours caption{font-size:12px}
+.hours th{font-size:15px}
+.hours td{font-size:16px}
+.meta{font-size:16px}
+.meta span{font-size:15px}
+.field label{font-size:14px}
+.field input,.field select{font-size:16px}
+.foot__cols h4{font-size:12px}
+.foot__cols p{font-size:16px}
+.foot__base{font-size:13px}
+.timeline>span{font-size:12px}
+}
 </style>
 <link rel="preload" as="style" href="sections.css?v=2" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="sections.css?v=2"></noscript>
@@ -98,7 +126,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
 <body>
 
 <header class="hud">
-  <a class="hud__brand" href="#top">جمر<span>مشويات على الفحم · المعادي</span></a>
+  <a class="hud__brand" href="#top">جمر<span>مشويات على الفحم</span></a>
   <nav class="hud__nav">
     <a href="#menu">المنيو</a><a href="#place">المكان</a><a href="#book">الحجز</a>
   </nav>
@@ -115,9 +143,9 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
       <img class="scene__img" src="img/p36169141-full-1000.webp" srcset="img/p36169141-full-480.webp 480w, img/p36169141-full-768.webp 768w, img/p36169141-full-1000.webp 1000w" sizes="100vw" width="1000" height="1778" fetchpriority="high" alt="سيخ كباب على جمر مولّع، والدخان طالع من الشبكة">
       <div class="veil"></div>
       <div class="scene__in">
-        <p class="micro">مشويات على الفحم · من ١ الضهر</p>
+        <p class="micro">مشويات على الفحم · من ١٢٠ ج.م</p>
         <h1 class="display">كباب وكفتة<br><em>على جمر بلدي</em></h1>
-        <p class="lead">فحم بيولّع قبل ما تقعد، ولحمة بتتقطع كل يوم الصبح عند الجزار اللي جنبنا.</p>
+        <p class="lead">مشويات على الفحم في حوش في المعادي. اللحمة بتتقطع الصبح عند الجزار اللي جنبنا، والأطباق من ١٢٠ ج.م.</p>
       </div>
       <span class="corner">٠١ / الجمر</span>
     </section>
@@ -128,7 +156,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
       <div class="veil"></div>
       <div class="scene__in">
         <p class="micro">٧ الصبح — عند الجزار</p>
-        <h2 class="display display--sm">بنختار اللحمة<br><em>قبل ما نولّع.</em></h2>
+        <h2 class="display display--sm">بنشتري اللحمة<br><em>الصبح كل يوم.</em></h2>
       </div>
       <span class="corner">٠٢ / اللحوم</span>
     </section>
@@ -139,7 +167,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
       <div class="veil"></div>
       <div class="scene__in">
         <p class="micro">١٤ ترابيزة · ٥٦ كرسي</p>
-        <h2 class="display display--sm">قعدة عائلية،<br><em>وصوت الجمر جنبك.</em></h2>
+        <h2 class="display display--sm">قعدة عيلة<br><em>في الحوش.</em></h2>
       </div>
       <span class="corner">٠٣ / القعدة</span>
     </section>
@@ -150,7 +178,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
       <div class="veil"></div>
       <div class="scene__in">
         <p class="micro">الشبكة · من ١ الضهر</p>
-        <h2 class="display display--sm">ريحة الشوي<br><em>بتوصل قبل الأكل.</em></h2>
+        <h2 class="display display--sm">الشبكة<br><em>قدام عينك.</em></h2>
       </div>
       <span class="corner">٠٤ / الشبكة</span>
     </section>
@@ -208,32 +236,32 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
       <div class="menu__col">
         <h3>مشاوي <span>طول اليوم</span></h3>
         <ul>
-          <li><div><b>كباب بلدي</b><em>لحمة مفرومة بالدهن، على الشبكة مباشرة</em></div><span data-price="kabab" data-fmt="ar">١٨٠</span></li>
-          <li><div><b>كفتة مشوية</b><em>بقدونس وبصل، بتتحمر على الفحم</em></div><span data-price="kofta" data-fmt="ar">١٤٠</span></li>
-          <li><div><b>ريش ضاني</b><em>بتستوي على مهلها ساعة كاملة</em></div><span data-price="ribs" data-fmt="ar">٢٢٠</span></li>
-          <li><div><b>شيش طاووق</b><em>فراخ في التتبيلة ليلة كاملة</em></div><span data-price="shish" data-fmt="ar">١٦٠</span></li>
-          <li><div><b>حمام محشي</b><em>محشي رز وفريك، على الفحم</em></div><span data-price="hamam" data-fmt="ar">٢٠٠</span></li>
-          <li><div><b>كبدة إسكندراني</b><em>كبدة وقليلية وقرن فلفل</em></div><span data-price="kibda" data-fmt="ar">١٢٠</span></li>
+          <li><div><b>كباب بلدي</b><em>لحمة مفرومة بالدهن، على الشبكة مباشرة</em></div><span data-price="kabab" data-fmt="ar-unit">١٨٠</span></li>
+          <li><div><b>كفتة مشوية</b><em>بقدونس وبصل، بتتحمر على الفحم</em></div><span data-price="kofta" data-fmt="ar-unit">١٤٠</span></li>
+          <li><div><b>ريش ضاني</b><em>بتستوي على مهلها ساعة كاملة</em></div><span data-price="ribs" data-fmt="ar-unit">٢٢٠</span></li>
+          <li><div><b>شيش طاووق</b><em>فراخ في التتبيلة ليلة كاملة</em></div><span data-price="shish" data-fmt="ar-unit">١٦٠</span></li>
+          <li><div><b>حمام محشي</b><em>محشي رز وفريك، على الفحم</em></div><span data-price="hamam" data-fmt="ar-unit">٢٠٠</span></li>
+          <li><div><b>كبدة إسكندراني</b><em>كبدة وقليلية وقرن فلفل</em></div><span data-price="kibda" data-fmt="ar-unit">١٢٠</span></li>
         </ul>
       </div>
       <div class="menu__col">
-        <h3>مع المشاوي <span>١ظ — ٢ص</span></h3>
+        <h3>مع المشاوي</h3>
         <ul>
-          <li><div><b>أرز بالشعرية</b><em>بيتحمر في السمنة الأول</em></div><span data-price="rice" data-fmt="ar">٤٠</span></li>
-          <li><div><b>مخلل بيتي</b><em>لمون وقرن فلفل</em></div><span data-price="torshi" data-fmt="ar">١٥</span></li>
-          <li><div><b>طحينة</b><em>سمسم بلدي وليمون</em></div><span data-price="tahina" data-fmt="ar">٢٥</span></li>
-          <li><div><b>خبز بلدي سخن</b><em>من الفرن اللي جنب الشبكة</em></div><span data-price="bread" data-fmt="ar">١٠</span></li>
-          <li><div><b>بطاطس مشوية</b><em>على الجمر، بقشرها</em></div><span data-price="potato" data-fmt="ar">٤٥</span></li>
-          <li><div><b>سلطة بلدي</b><em>طماطم وخيار وبصل وليمون</em></div><span data-price="salad" data-fmt="ar">٣٥</span></li>
+          <li><div><b>أرز بالشعرية</b><em>بيتحمر في السمنة الأول</em></div><span data-price="rice" data-fmt="ar-unit">٤٠</span></li>
+          <li><div><b>مخلل بيتي</b><em>لمون وقرن فلفل</em></div><span data-price="torshi" data-fmt="ar-unit">١٥</span></li>
+          <li><div><b>طحينة</b><em>سمسم بلدي وليمون</em></div><span data-price="tahina" data-fmt="ar-unit">٢٥</span></li>
+          <li><div><b>خبز بلدي سخن</b><em>من الفرن اللي جنب الشبكة</em></div><span data-price="bread" data-fmt="ar-unit">١٠</span></li>
+          <li><div><b>بطاطس مشوية</b><em>على الجمر، بقشرها</em></div><span data-price="potato" data-fmt="ar-unit">٤٥</span></li>
+          <li><div><b>سلطة بلدي</b><em>طماطم وخيار وبصل وليمون</em></div><span data-price="salad" data-fmt="ar-unit">٣٥</span></li>
         </ul>
       </div>
       <div class="menu__col">
         <h3>مشروبات <span>طول اليوم</span></h3>
         <ul>
-          <li><div><b>شاي بالنعناع</b><em>نعناع طازة وكوباية كبيرة</em></div><span data-price="tea" data-fmt="ar">٢٠</span></li>
-          <li><div><b>قهوة تركي</b><em>على الرملة، سادة أو مظبوط</em></div><span data-price="turkish" data-fmt="ar">٣٠</span></li>
-          <li><div><b>تمر هندي</b><em>بيتعمل كل يوم الصبح</em></div><span data-price="tamarind" data-fmt="ar">٣٠</span></li>
-          <li><div><b>عصير ليمون بالنعناع</b><em>بيتعصر وقت الطلب</em></div><span data-price="lemonmint" data-fmt="ar">٣٥</span></li>
+          <li><div><b>شاي بالنعناع</b><em>نعناع طازة وكوباية كبيرة</em></div><span data-price="tea" data-fmt="ar-unit">٢٠</span></li>
+          <li><div><b>قهوة تركي</b><em>على الرملة، سادة أو مظبوط</em></div><span data-price="turkish" data-fmt="ar-unit">٣٠</span></li>
+          <li><div><b>تمر هندي</b><em>بيتعمل كل يوم الصبح</em></div><span data-price="tamarind" data-fmt="ar-unit">٣٠</span></li>
+          <li><div><b>عصير ليمون بالنعناع</b><em>بيتعصر وقت الطلب</em></div><span data-price="lemonmint" data-fmt="ar-unit">٣٥</span></li>
         </ul>
       </div>
     </div>
