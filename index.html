@@ -80,6 +80,17 @@ display:flex;flex-direction:column;justify-content:center;min-height:100%;
 body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
 .hud__nav{gap:6px}
 .hud__nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 10px}
+
+@media (max-width:699px){
+.lead{font-size:16px;line-height:1.8}
+.menu__col b{font-size:16px}
+.menu__col em{font-size:14px;line-height:1.65}
+.menu__col li>span{font-size:16px}
+.foot__cols p{font-size:14.5px;line-height:1.75}
+.pill{font-size:14px}
+.two figcaption,.three figcaption{font-size:12.5px}
+.fine{font-size:13px}
+}
 </style>
 <link rel="preload" as="style" href="sections.css?v=2" onload="this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="sections.css?v=2"></noscript>
@@ -231,7 +242,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
 
 <section class="sec" id="place">
   <div class="wrap split">
-    <figure class="split__shot"><img loading="eager" src="img/p37080266-keep43-900.webp" srcset="img/p37080266-keep43-400.webp 400w, img/p37080266-keep43-600.webp 600w, img/p37080266-keep43-900.webp 900w" sizes="(min-width:1240px) 546px,(min-width:700px) calc((100vw - 140px)/2),calc(100vw - 40px)" width="900" height="601" decoding="async" alt="الشبكة والترابيزات في حوش جمر"></figure>
+    <figure class="split__shot"><img loading="lazy" decoding="async" src="img/p37080266-keep43-900.webp" srcset="img/p37080266-keep43-400.webp 400w, img/p37080266-keep43-600.webp 600w, img/p37080266-keep43-900.webp 900w" sizes="(min-width:1240px) 546px,(min-width:700px) calc((100vw - 140px)/2),calc(100vw - 40px)" width="900" height="601" decoding="async" alt="الشبكة والترابيزات في حوش جمر"></figure>
     <div class="split__side">
       <p class="step step--ink">المكان</p>
       <h2 class="display display--sm display--ink">في المعادي.</h2>
@@ -346,8 +357,15 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
   var T_OUT_A = 0.80, T_OUT_B = 0.88;
   var T_IN_A = -0.07, T_IN_B = -0.01;
 
+  var reelVisible = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { reelVisible = es[0].isIntersecting; },
+      { rootMargin: '150px' }).observe(document.querySelector('.reel') || document.body);
+  }
+
   function paint() {
     raf = 0;
+    if (document.hidden || !reelVisible) return;
     var p = progress();
     if (fill) fill.style.width = (p * 100).toFixed(2) + '%';
 
@@ -421,14 +439,7 @@ body.on-light .hud__brand span{color:rgba(12,11,9,.66)}
   ensure(0); ensure(1); ensure(2);
 
   /* نحمّل باقي اللقطات في الخلفية قبل ما توصلها — عشان ما تطلع فاضية */
-  var preloadAt = 3;
-  function preloadNext() {
-    if (preloadAt >= N) return;
-    ensure(preloadAt);
-    preloadAt++;
-    setTimeout(preloadNext, 350);
-  }
-  (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(preloadNext);
+  /* الصور بقت بتتحمّل مع السكرول (ensure في paint) بدل ما الـ٧ لقطات تنزل مع أول فتحة */
 
   /* الحجز بيتبعت على واتساب */
   var WA_NUMBER = '201000000000';
