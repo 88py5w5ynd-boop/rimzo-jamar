@@ -171,17 +171,6 @@ footer a{text-decoration:none;font-weight:700;color:var(--ink)}
 @media(hover:hover) and (pointer:fine){[data-tilt]:hover{transition:transform .1s linear}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
-<style id="s3d">
-/* s3d — مجسم WebGL واحد بيتنقل بين الأقسام. لو WebGL مش متاح الجسم بياخد .no-3d */
-.s3d-host{position:relative;inset:auto;width:100%;height:58vh;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
-.s3d-host canvas{display:block;width:100%;height:100%;opacity:1;transition:opacity .18s ease}
-.s3d-host::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(58% 52% at 50% 46%, rgba(255,233,199,.13), rgba(255,233,199,0) 72%)}
-.s3d-host[data-light="1"]::before{background:radial-gradient(58% 52% at 50% 46%, rgba(0,0,0,.07), rgba(0,0,0,0) 72%)}
-@media (max-width:900px){
-  .s3d-host{height:48vh}
-}
-</style>
 <style id="imgfix">
 img{max-width:100%;height:auto}
 .hero3d__fallback,.hero3d img{width:100%;height:100%;object-fit:cover;object-position:center}
@@ -599,6 +588,5 @@ section img{display:block;width:100%;height:auto;object-fit:cover;border-radius:
 </script>
 
 <script>window.__RimzoList&&window.__RimzoList()</script>
-<script type="module" src="s3d.js?v=1"></script>
 </body>
 </html>
